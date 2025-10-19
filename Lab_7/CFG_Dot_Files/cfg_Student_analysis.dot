@@ -1,0 +1,269 @@
+// CFG for Student_analysis
+digraph {
+	B0 [label="1: #include <stdio.h>\n3: #define MAX_STUDENTS 5\n4: #define MAX_SUBJECTS 5\n5: #define NAME_LEN 20\n7: int main() {\n8: int n, i, j, k, retry, option;\n9: int id[MAX_STUDENTS];\n10: char name[MAX_STUDENTS][NAME_LEN];\n11: char ch;\n12: int marks[MAX_STUDENTS][MAX_SUBJECTS];\n13: int sum[MAX_STUDENTS];\n14: int average[MAX_STUDENTS];\n15: int classAverage;\n16: int aboveAverage;\n17: int belowAverage = 0;\n18: int perfectScores = 0;\n19: int totalMarks = 0;\n20: int tempVar = 0;\n22: printf(\"Enter number of students (max %d): \", MAX_STUDENTS);\n23: scanf(\"%d\", &n);" shape=box]
+	B1 [label="26: for (i = 0; i < n; i++) {" shape=box]
+	B2 [label="27: printf(\"\nEnter details for student %d\n\", i + 1);" shape=box]
+	B3 [label="28: printf(\"ID: \");\n29: scanf(\"%d\", &id[i]);\n31: printf(\"Name (single word only): \");\n32: scanf(\"%s\", name[i]);\n34: sum[i] = 0;" shape=box]
+	B4 [label="35: for (j = 0; j < MAX_SUBJECTS; j++) {" shape=box]
+	B5 [label="36: printf(\"Marks in subject %d: \", j + 1);\n37: scanf(\"%d\", &marks[i][j]);\n38: sum[i] += marks[i][j];" shape=box]
+	B6 [label="40: if (marks[i][j] == 100)" shape=box]
+	B7 [label="41: perfectScores++;" shape=box]
+	B8 [label="43: if (marks[i][j] < 40)" shape=box]
+	B9 [label="44: belowAverage++;" shape=box]
+	B10 [label="45: else if (marks[i][j] >= 40 && marks[i][j] < 60)" shape=box]
+	B11 [label="46: tempVar++;" shape=box]
+	B12 [label="47: else if (marks[i][j] >= 60 && marks[i][j] < 80)" shape=box]
+	B13 [label="48: tempVar += 2;" shape=box]
+	B14 [label="49: else" shape=box]
+	B15 [label="50: tempVar += 3;\n52: average[i] = sum[i] / MAX_SUBJECTS;\n53: totalMarks += sum[i];\n57: printf(\"\nStudent Details:\n\");" shape=box]
+	B16 [label="58: for (i = 0; i < n; i++) {" shape=box]
+	B17 [label="59: printf(\"ID: %d, Name: %s, Average: %d\n\", id[i], name[i], average[i]);" shape=box]
+	B18 [label="60: if (average[i] >= 90)" shape=box]
+	B19 [label="61: printf(\"Grade: A+\n\");" shape=box]
+	B20 [label="62: else if (average[i] >= 80)" shape=box]
+	B21 [label="63: printf(\"Grade: A\n\");" shape=box]
+	B22 [label="64: else if (average[i] >= 70)" shape=box]
+	B23 [label="65: printf(\"Grade: B\n\");" shape=box]
+	B24 [label="66: else if (average[i] >= 60)" shape=box]
+	B25 [label="67: printf(\"Grade: C\n\");" shape=box]
+	B26 [label="68: else if (average[i] >= 50)" shape=box]
+	B27 [label="69: printf(\"Grade: D\n\");" shape=box]
+	B28 [label="70: else" shape=box]
+	B29 [label="71: printf(\"Grade: F\n\");" shape=box]
+	B30 [label="75: for (i = 0; i < n - 1; i++) {" shape=box]
+	B31 [label="76: for (j = 0; j < n - i - 1; j++) {" shape=box]
+	B32 [label="77: if (average[j] < average[j + 1]) {" shape=box]
+	B33 [label="78: int tempAvg = average[j];\n79: average[j] = average[j + 1];\n80: average[j + 1] = tempAvg;\n82: int tempId = id[j];\n83: id[j] = id[j + 1];\n84: id[j + 1] = tempId;\n86: char tempName[NAME_LEN];" shape=box]
+	B34 [label="87: for (k = 0; k < NAME_LEN; k++) {" shape=box]
+	B35 [label="88: tempName[k] = name[j][k];\n89: name[j][k] = name[j + 1][k];\n90: name[j + 1][k] = tempName[k];" shape=box]
+	B36 [label="93: for (k = 0; k < MAX_SUBJECTS; k++) {" shape=box]
+	B37 [label="94: int tempMark = marks[j][k];\n95: marks[j][k] = marks[j + 1][k];\n96: marks[j + 1][k] = tempMark;\n103: printf(\"\nStudents Sorted by Average:\n\");" shape=box]
+	B38 [label="104: for (i = 0; i < n; i++) {" shape=box]
+	B39 [label="105: printf(\"ID: %d, Name: %s, Average: %d\n\", id[i], name[i], average[i]);" shape=box]
+	B40 [label="106: if (average[i] >= 90)" shape=box]
+	B41 [label="107: printf(\"Grade: A+\n\");" shape=box]
+	B42 [label="108: else if (average[i] >= 80)" shape=box]
+	B43 [label="109: printf(\"Grade: A\n\");" shape=box]
+	B44 [label="110: else if (average[i] >= 70)" shape=box]
+	B45 [label="111: printf(\"Grade: B\n\");" shape=box]
+	B46 [label="112: else if (average[i] >= 60)" shape=box]
+	B47 [label="113: printf(\"Grade: C\n\");" shape=box]
+	B48 [label="114: else if (average[i] >= 50)" shape=box]
+	B49 [label="115: printf(\"Grade: D\n\");" shape=box]
+	B50 [label="116: else" shape=box]
+	B51 [label="117: printf(\"Grade: F\n\");\n121: classAverage = 0;" shape=box]
+	B52 [label="122: for (i = 0; i < n; i++) {" shape=box]
+	B53 [label="123: classAverage += average[i];\n125: classAverage /= n;\n127: aboveAverage = 0;" shape=box]
+	B54 [label="128: for (i = 0; i < n; i++) {" shape=box]
+	B55 [label="129: if (average[i] > classAverage)" shape=box]
+	B56 [label="130: aboveAverage++;\n133: printf(\"\nClass Average: %d\n\", classAverage);\n134: printf(\"Number of students above average: %d\n\", aboveAverage);\n135: printf(\"Number of perfect scores: %d\n\", perfectScores);\n136: printf(\"Total below 40 marks entries: %d\n\", belowAverage);\n139: i = 0;" shape=box]
+	B57 [label="140: while (i < n) {" shape=box]
+	B58 [label="141: if (average[i] < 40) {" shape=box]
+	B59 [label="142: printf(\"Student %s needs extra classes.\n\", name[i]);" shape=box]
+	B60 [label="143: } else if (average[i] >= 40 && average[i] < 60) {" shape=box]
+	B61 [label="144: printf(\"Student %s should practice more.\n\", name[i]);" shape=box]
+	B62 [label="145: } else if (average[i] >= 60 && average[i] < 80) {" shape=box]
+	B63 [label="146: printf(\"Student %s performing well.\n\", name[i]);" shape=box]
+	B64 [label="147: } else {" shape=box]
+	B65 [label="148: printf(\"Student %s is excellent!\n\", name[i]);\n150: i++;\n154: i = 0;" shape=box]
+	B66 [label="155: while (i < n) {" shape=box]
+	B67 [label="156: j = 0;" shape=box]
+	B68 [label="157: while (j < MAX_SUBJECTS) {" shape=box]
+	B69 [label="158: if (marks[i][j] > 90) {" shape=box]
+	B70 [label="159: printf(\"%s scored above 90 in subject %d.\n\", name[i], j + 1);" shape=box]
+	B71 [label="160: } else if (marks[i][j] < 40) {" shape=box]
+	B72 [label="161: printf(\"%s failed in subject %d.\n\", name[i], j + 1);" shape=box]
+	B73 [label="162: } else {" shape=box]
+	B74 [label="163: if (marks[i][j] >= 70)" shape=box]
+	B75 [label="164: printf(\"%s has a distinction in subject %d.\n\", name[i], j + 1);" shape=box]
+	B76 [label="165: else if (marks[i][j] >= 50)" shape=box]
+	B77 [label="166: printf(\"%s passed subject %d with average marks.\n\", name[i], j + 1);" shape=box]
+	B78 [label="167: else" shape=box]
+	B79 [label="168: printf(\"%s barely passed subject %d.\n\", name[i], j + 1);\n170: j++;\n172: i++;\n176: do {\n177: int searchID;\n178: int found = 0;\n179: printf(\"\nEnter student ID to search: \");\n180: scanf(\"%d\", &searchID);\n182: i = 0;" shape=box]
+	B80 [label="183: while (i < n) {" shape=box]
+	B81 [label="184: if (id[i] == searchID) {" shape=box]
+	B82 [label="185: printf(\"Student Found: ID: %d, Name: %s, Average: %d\n\", id[i], name[i], average[i]);" shape=box]
+	B83 [label="186: if (average[i] >= 90)" shape=box]
+	B84 [label="187: printf(\"Grade: A+\n\");" shape=box]
+	B85 [label="188: else if (average[i] >= 80)" shape=box]
+	B86 [label="189: printf(\"Grade: A\n\");" shape=box]
+	B87 [label="190: else if (average[i] >= 70)" shape=box]
+	B88 [label="191: printf(\"Grade: B\n\");" shape=box]
+	B89 [label="192: else if (average[i] >= 60)" shape=box]
+	B90 [label="193: printf(\"Grade: C\n\");" shape=box]
+	B91 [label="194: else" shape=box]
+	B92 [label="195: printf(\"Grade: F\n\");\n196: found = 1;\n198: i++;" shape=box]
+	B93 [label="200: if (!found)" shape=box]
+	B94 [label="201: printf(\"Student with ID %d not found.\n\", searchID);\n203: printf(\"Do you want to search again? (y/n): \");\n204: scanf(\" %c\", &ch);" shape=box]
+	B95 [label="205: } while (ch == 'y' || ch == 'Y');" shape=box]
+	B96 [label="208: retry = 1;" shape=box]
+	B97 [label="209: while (retry == 1) {" shape=box]
+	B98 [label="210: printf(\"\nChoose an option:\n\");\n211: printf(\"1. View Class Stats\n2. View All Grades\n3. Exit\n\");\n212: scanf(\"%d\", &option);" shape=box]
+	B99 [label="214: if (option == 1) {" shape=box]
+	B100 [label="215: printf(\"Class Average: %d\n\", classAverage);\n216: printf(\"Above Average: %d\n\", aboveAverage);" shape=box]
+	B101 [label="217: } else if (option == 2) {" shape=box]
+	B102 [label="218: for (i = 0; i < n; i++) {" shape=box]
+	B103 [label="219: printf(\"%s -> Average: %d\n\", name[i], average[i]);" shape=box]
+	B104 [label="221: } else if (option == 3) {" shape=box]
+	B105 [label="222: printf(\"Exiting evaluation loop.\n\");\n223: retry = 0;" shape=box]
+	B106 [label="224: } else {" shape=box]
+	B107 [label="225: printf(\"Invalid option! Try again.\n\");\n229: printf(\"\nProgram Complete.\n\");\n230: return 0;" shape=box]
+	B0 -> B1
+	B1 -> B2
+	B2 -> B1
+	B2 -> B3
+	B3 -> B2
+	B3 -> B4
+	B4 -> B5
+	B5 -> B4
+	B5 -> B6
+	B6 -> B7
+	B6 -> B8
+	B7 -> B8
+	B8 -> B9
+	B8 -> B10
+	B9 -> B10
+	B10 -> B11
+	B10 -> B12
+	B11 -> B12
+	B12 -> B13
+	B12 -> B14
+	B13 -> B14
+	B14 -> B15
+	B15 -> B16
+	B16 -> B17
+	B17 -> B16
+	B17 -> B18
+	B18 -> B19
+	B18 -> B20
+	B19 -> B20
+	B20 -> B21
+	B20 -> B22
+	B21 -> B22
+	B22 -> B23
+	B22 -> B24
+	B23 -> B24
+	B24 -> B25
+	B24 -> B26
+	B25 -> B26
+	B26 -> B27
+	B26 -> B28
+	B27 -> B28
+	B28 -> B29
+	B29 -> B30
+	B30 -> B31
+	B31 -> B30
+	B31 -> B32
+	B32 -> B31
+	B32 -> B33
+	B32 -> B34
+	B33 -> B34
+	B34 -> B35
+	B35 -> B34
+	B35 -> B36
+	B36 -> B37
+	B37 -> B36
+	B37 -> B38
+	B38 -> B39
+	B39 -> B38
+	B39 -> B40
+	B40 -> B41
+	B40 -> B42
+	B41 -> B42
+	B42 -> B43
+	B42 -> B44
+	B43 -> B44
+	B44 -> B45
+	B44 -> B46
+	B45 -> B46
+	B46 -> B47
+	B46 -> B48
+	B47 -> B48
+	B48 -> B49
+	B48 -> B50
+	B49 -> B50
+	B50 -> B51
+	B51 -> B52
+	B52 -> B53
+	B53 -> B52
+	B53 -> B54
+	B54 -> B55
+	B55 -> B54
+	B55 -> B56
+	B55 -> B57
+	B56 -> B57
+	B57 -> B58
+	B58 -> B57
+	B58 -> B59
+	B58 -> B60
+	B59 -> B60
+	B60 -> B61
+	B60 -> B62
+	B61 -> B62
+	B62 -> B63
+	B62 -> B64
+	B63 -> B64
+	B64 -> B63
+	B64 -> B65
+	B65 -> B66
+	B66 -> B67
+	B67 -> B66
+	B67 -> B68
+	B68 -> B69
+	B69 -> B68
+	B69 -> B70
+	B69 -> B71
+	B70 -> B71
+	B71 -> B72
+	B71 -> B73
+	B72 -> B73
+	B73 -> B74
+	B74 -> B75
+	B74 -> B76
+	B75 -> B76
+	B76 -> B77
+	B76 -> B78
+	B77 -> B78
+	B78 -> B79
+	B79 -> B80
+	B80 -> B81
+	B81 -> B80
+	B81 -> B82
+	B81 -> B83
+	B82 -> B83
+	B83 -> B84
+	B83 -> B85
+	B84 -> B85
+	B85 -> B86
+	B85 -> B87
+	B86 -> B87
+	B87 -> B88
+	B87 -> B89
+	B88 -> B89
+	B89 -> B90
+	B89 -> B91
+	B90 -> B91
+	B91 -> B92
+	B92 -> B93
+	B93 -> B94
+	B93 -> B95
+	B94 -> B95
+	B95 -> B96
+	B96 -> B95
+	B96 -> B97
+	B97 -> B98
+	B98 -> B97
+	B98 -> B99
+	B99 -> B100
+	B99 -> B101
+	B100 -> B101
+	B101 -> B102
+	B101 -> B103
+	B102 -> B103
+	B103 -> B102
+	B103 -> B104
+	B104 -> B105
+	B104 -> B106
+	B105 -> B106
+	B106 -> B107
+}

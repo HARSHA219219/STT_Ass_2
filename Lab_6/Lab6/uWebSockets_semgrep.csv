@@ -1,0 +1,3 @@
+Project_name,Tool_name,CWE_ID,Number_of_Findings,Is_In_CWE_Top_25
+uWebSockets,Semgrep,CWE-134,1,No
+uWebSockets,Semgrep,CWE-798,1,Yes
